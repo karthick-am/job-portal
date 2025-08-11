@@ -30,7 +30,7 @@ public class MyDao {
 	
 	public static Recruiter recruiterLogin(String orgName,String orgPassword)
 	{
-		Query query = em.createQuery("SELECT re FROM Recruiter re WHERE re.organizationName = ?");
+		Query query = em.createQuery("SELECT re FROM Recruiter re WHERE re.organizationName = ?1");
 		query.setParameter(1, orgName);
 		Recruiter dbRecruiter = (Recruiter) query.getSingleResult();
 		if(dbRecruiter!=null && dbRecruiter.getOrganizationPassword().equals(orgPassword))
@@ -85,7 +85,7 @@ public class MyDao {
 	
 	public static Applicant applicantLogin(String email,String password)
 	{
-		Query query = em.createQuery("SELECT ap FROM Applicant ap WHERE ap.email = ?");
+		Query query = em.createQuery("SELECT ap FROM Applicant ap WHERE ap.email = ?1");
 		query.setParameter(1, email);
 		Applicant applicant = (Applicant) query.getSingleResult();
 		if(applicant!=null && applicant.getPassword().equals(password))
