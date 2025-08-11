@@ -29,6 +29,9 @@ background: rgba(0,0,0,0.5) url("job-background.jpg");
 background-repeat: no-repeat;
 background-size: cover;
 }
+#errmsg{
+color: red;
+}
 </style>
 </head>
 <body>
@@ -41,7 +44,7 @@ background-size: cover;
 <h2 style="align-content: center;">Recruiter Login</h2><br>
 </div>
 </div>
-<form action="">
+<form action="loginrecruiter" method="post">
 <div class="row col-md-12">
 	<div class="col-md-7">
 	<label>Organization Name</label>
@@ -59,6 +62,11 @@ background-size: cover;
 	<input type="text" name="organizationPassword" required>
 	</div>
 </div><br>
+<div id="errmsg">
+<% String msg = (String) request.getAttribute("message"); %>
+<% if(msg!=null){ %>
+<%= msg %>
+<% } %></div>
 <div class="row col-md-12">
 <div class="col-md-8">
 	</div>
@@ -73,6 +81,7 @@ not a user? <a href="recruiterSignup.jsp">Register Here</a>
 	
 </div>
 </form>
+
 </div>
 </body>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>

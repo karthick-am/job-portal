@@ -42,7 +42,7 @@ background-size: cover;
 <h2 style="align-content: center;">Recruiter Signup</h2><br>
 </div>
 </div>
-<form action="">
+<form action="signuprecruiter" method="post">
 <div class="row col-md-12">
 	<div class="col-md-7">
 	<label>Organization Name</label>
